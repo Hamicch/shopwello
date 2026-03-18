@@ -22,7 +22,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
 				<div className='text-center'>
 					<Link href='/' className='inline-flex items-center gap-2'>
 						<Image
-							src='/images/logo-dark-2.png'
+							src="/images/logo-dark-2.png" priority
 							alt='ShopWello'
 							width={180}
 							height={48}

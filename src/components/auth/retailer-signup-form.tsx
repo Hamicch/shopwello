@@ -7,7 +7,7 @@ import { Loader2, Eye, EyeOff } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { createClient } from "@/lib/supabase/client";
+import { api } from "@/lib/api/client";
 import { retailerSignupSchema, type RetailerSignupInput } from "@/lib/utils/validation";
 import { formatPhoneInput, parsePhone } from "@/lib/utils/format";
 
@@ -25,7 +25,6 @@ const BUSINESS_CATEGORIES = [
 
 export function RetailerSignupForm() {
   const router = useRouter();
-  const supabase = createClient();
 
   const [formData, setFormData] = useState({
     contactName: "",
@@ -77,24 +76,18 @@ export function RetailerSignupForm() {
 
     setIsLoading(true);
 
-    const { error } = await supabase.auth.signUp({
+    const apiResult = await api.auth.retailerSignup({
+      contactName: dataToValidate.contactName,
+      businessName: dataToValidate.businessName,
       email: dataToValidate.email,
       password: dataToValidate.password,
-      options: {
-        data: {
-          full_name: dataToValidate.contactName,
-          business_name: dataToValidate.businessName,
-          business_category: dataToValidate.businessCategory,
-          cac_number: dataToValidate.cacNumber || null,
-          phone: dataToValidate.phone,
-          user_role: "retailer",
-        },
-        emailRedirectTo: `${window.location.origin}/auth/callback?redirect=/retailer/status`,
-      },
+      phone: dataToValidate.phone,
+      businessCategory: dataToValidate.businessCategory,
+      cacNumber: dataToValidate.cacNumber || undefined,
     });
 
-    if (error) {
-      setServerError(error.message);
+    if ("error" in apiResult) {
+      setServerError(apiResult.error);
       setIsLoading(false);
       return;
     }

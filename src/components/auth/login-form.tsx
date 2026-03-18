@@ -7,7 +7,7 @@ import { Loader2, Eye, EyeOff } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { createClient } from "@/lib/supabase/client";
+import { api } from "@/lib/api/client";
 import { loginSchema, type LoginInput } from "@/lib/utils/validation";
 
 interface LoginFormProps {
@@ -17,7 +17,6 @@ interface LoginFormProps {
 
 export function LoginForm({ redirectTo = "/chat", onSuccess }: LoginFormProps) {
   const router = useRouter();
-  const supabase = createClient();
 
   const [formData, setFormData] = useState<LoginInput>({
     email: "",
@@ -53,13 +52,13 @@ export function LoginForm({ redirectTo = "/chat", onSuccess }: LoginFormProps) {
 
     setIsLoading(true);
 
-    const { error } = await supabase.auth.signInWithPassword({
+    const apiResult = await api.auth.login({
       email: formData.email,
       password: formData.password,
     });
 
-    if (error) {
-      setServerError(error.message);
+    if ("error" in apiResult) {
+      setServerError(apiResult.error);
       setIsLoading(false);
       return;
     }
@@ -130,6 +129,14 @@ export function LoginForm({ redirectTo = "/chat", onSuccess }: LoginFormProps) {
         {errors.password && (
           <p className="text-sm text-destructive">{errors.password}</p>
         )}
+        <div className="text-right">
+          <Link
+            href="/forgot-password"
+            className="text-xs text-muted-foreground hover:text-foreground"
+          >
+            Forgot password?
+          </Link>
+        </div>
       </div>
 
       <Button type="submit" className="w-full" disabled={isLoading}>

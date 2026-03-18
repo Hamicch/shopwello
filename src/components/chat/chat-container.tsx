@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { Send, ShoppingCart, Loader2 } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -133,11 +134,15 @@ export function ChatContainer() {
     <div className="flex h-[100dvh] flex-col bg-background">
       {/* Header */}
       <header className="flex items-center justify-between border-b px-4 py-3">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="flex size-8 items-center justify-center rounded-lg bg-primary">
-            <span className="text-sm font-bold text-primary-foreground">W</span>
-          </div>
-          <span className="font-semibold">ShopWello</span>
+        <Link href="/" className="flex items-center">
+          <Image
+            src="/images/logo-dark-2.png"
+            alt="ShopWello"
+            width={120}
+            height={32}
+            className="object-contain"
+            priority
+          />
         </Link>
         <Link href="/cart">
           <Button variant="outline" size="sm" className="gap-2">
