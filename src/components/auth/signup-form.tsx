@@ -7,7 +7,7 @@ import { Loader2, Eye, EyeOff } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { createClient } from "@/lib/supabase/client";
+import { api } from "@/lib/api/client";
 import { buyerSignupSchema, type BuyerSignupInput } from "@/lib/utils/validation";
 import { formatPhoneInput, parsePhone } from "@/lib/utils/format";
 
@@ -18,7 +18,6 @@ interface SignupFormProps {
 
 export function SignupForm({ redirectTo = "/chat", onSuccess }: SignupFormProps) {
   const router = useRouter();
-  const supabase = createClient();
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -69,21 +68,15 @@ export function SignupForm({ redirectTo = "/chat", onSuccess }: SignupFormProps)
 
     setIsLoading(true);
 
-    const { error } = await supabase.auth.signUp({
+    const apiResult = await api.auth.signup({
+      fullName: dataToValidate.fullName,
       email: dataToValidate.email,
       password: dataToValidate.password,
-      options: {
-        data: {
-          full_name: dataToValidate.fullName,
-          phone: dataToValidate.phone,
-          user_role: "buyer",
-        },
-        emailRedirectTo: `${window.location.origin}/auth/callback?redirect=${redirectTo}`,
-      },
+      phone: dataToValidate.phone,
     });
 
-    if (error) {
-      setServerError(error.message);
+    if ("error" in apiResult) {
+      setServerError(apiResult.error);
       setIsLoading(false);
       return;
     }
@@ -91,7 +84,6 @@ export function SignupForm({ redirectTo = "/chat", onSuccess }: SignupFormProps)
     setShowVerificationMessage(true);
     setIsLoading(false);
 
-    // If onSuccess provided, call it (for modal use case)
     if (onSuccess) {
       onSuccess();
     }

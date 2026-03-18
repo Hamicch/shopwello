@@ -45,6 +45,9 @@ export const metadata: Metadata = {
     title: "ShopWello - Shop Smarter with AI",
     description: "Discover products through conversation with AI-powered chat commerce.",
   },
+  icons: {
+    icon: "/images/favion.jpg",
+  },
   robots: {
     index: true,
     follow: true,
