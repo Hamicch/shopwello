@@ -1,0 +1,31 @@
+PRODUCT_CATEGORIES = [
+    "Electronics",
+    "Phones & Tablets",
+    "Computers & Accessories",
+    "TV & Audio",
+    "Home Appliances",
+    "Kitchen & Dining",
+    "Furniture",
+    "Bedding & Decor",
+    "Fashion (Men)",
+    "Fashion (Women)",
+    "Fashion (Kids)",
+    "Shoes & Footwear",
+    "Bags & Luggage",
+    "Watches & Jewelry",
+    "Health & Beauty",
+    "Baby & Kids",
+    "Groceries & Food",
+    "Drinks & Beverages",
+    "Sports & Fitness",
+    "Office & Stationery",
+    "Automotive",
+    "Garden & Outdoor",
+    "Books & Media",
+    "Gaming",
+    "Pet Supplies",
+    "Other",
+]
+
+CHAT_MODEL = "gpt-4o-mini"
+EMBED_MODEL = "text-embedding-3-small"

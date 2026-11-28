@@ -1,0 +1,13 @@
+[build]
+# Railway auto-detects the Dockerfile in this directory.
+# Explicit here so the builder never falls back to Nixpacks.
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+# CMD in the Dockerfile handles startup; no startCommand override needed.
+# Railway injects $PORT and the Dockerfile CMD expands it via sh -c.
+healthcheckPath = "/health"
+healthcheckTimeout = 15
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
